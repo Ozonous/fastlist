@@ -75,7 +75,22 @@ export async function fetchLeaderboard() {
         });
 
         // Records
-        level.records.forEach((record) => {
+        level.records.forEach((record, recordIndex) => {
+            if (
+                !record ||
+                typeof record.user !== 'string' ||
+                !record.user.trim() ||
+                !Number.isFinite(record.percent)
+            ) {
+                console.error(
+                    `Skipping invalid record #${recordIndex + 1} in ${level.path}.`,
+                );
+                if (!errs.includes(level.path)) {
+                    errs.push(level.path);
+                }
+                return;
+            }
+
             const user = Object.keys(scoreMap).find(
                 (u) => u.toLowerCase() === record.user.toLowerCase(),
             ) || record.user;

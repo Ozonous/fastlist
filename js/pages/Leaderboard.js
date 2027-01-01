@@ -21,7 +21,7 @@ export default {
             <div class="page-leaderboard">
                 <div class="error-container">
                     <p class="error" v-if="err.length > 0">
-                        Leaderboard may be incorrect, as the following levels could not be loaded: {{ err.join(', ') }}
+                        Leaderboard may be incomplete because the following levels could not be loaded or contain invalid records: {{ err.join(', ') }}
                     </p>
                 </div>
                 <div class="board-container">
