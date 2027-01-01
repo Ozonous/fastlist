@@ -41,7 +41,7 @@ export default {
                         </tr>
                     </table>
                 </div>
-                <div class="player-container">
+                <div class="player-container" v-if="entry">
                     <div class="player">
                         <h1>#{{ selected + 1 }} {{ entry.user }}</h1>
                         <h3>{{ entry.total }}</h3>
@@ -94,15 +94,24 @@ export default {
     `,
     computed: {
         entry() {
-            return this.leaderboard[this.selected];
+            return this.leaderboard[this.selected] ?? null;
         },
     },
     async mounted() {
-        const [leaderboard, err] = await fetchLeaderboard();
-        this.leaderboard = leaderboard;
-        this.err = err;
-        // Hide loading spinner
-        this.loading = false;
+        try {
+            const [leaderboard = [], err = []] = await fetchLeaderboard();
+            this.leaderboard = leaderboard;
+            this.err = err;
+            if (this.selected >= leaderboard.length) {
+                this.selected = 0;
+            }
+        } catch {
+            this.leaderboard = [];
+            this.err = ['Failed to load leaderboard'];
+        } finally {
+            // Hide loading spinner
+            this.loading = false;
+        }
     },
     methods: {
         localize,
